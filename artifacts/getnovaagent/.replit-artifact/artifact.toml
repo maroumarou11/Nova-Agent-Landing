@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "GetNovaAgent Landing Page"
+version = "1.0.0"
+id = "artifacts/getnovaagent"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21349
+
+[services.development]
+run = "pnpm --filter @workspace/getnovaagent run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/getnovaagent", "run", "build" ]
+publicDir = "artifacts/getnovaagent/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21349"
+BASE_PATH = "/"
