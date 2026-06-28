@@ -103,8 +103,8 @@ export default function CreateAgentMain() {
   };
 
   const handleCreate = () => {
-    // Just navigate back to dashboard for UI-only build
-    setLocation("/dashboard");
+    // Just navigate back to workspace for UI-only build
+    setLocation("/workspace");
   };
 
   const selectedAgentType = AGENT_TYPES.find((t) => t.id === formData.agentType);

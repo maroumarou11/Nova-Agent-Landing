@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Dashboard from "@/pages/Dashboard";
 import CreateAgent from "@/pages/CreateAgent";
+import AgentWorkspace from "@/pages/AgentWorkspace";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/create-agent" component={CreateAgent} />
+      <Route path="/workspace" component={AgentWorkspace} />
       <Route component={NotFound} />
     </Switch>
   );
