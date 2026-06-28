@@ -1,7 +1,17 @@
 import { Bot, Brain, Plug } from "lucide-react";
-import { SiOpenai } from "react-icons/si";
+import { SiGoogle, SiOpenai, SiAnthropic, SiX } from "react-icons/si";
+import { type Agent } from "@/lib/agentStore";
 
-export default function AgentDetailsPanel() {
+const MODEL_LABELS: Record<string, { label: string; Icon: React.ComponentType<{ className?: string }> }> = {
+  gemini: { label: "Gemini", Icon: SiGoogle },
+  openai: { label: "OpenAI", Icon: SiOpenai },
+  claude: { label: "Claude", Icon: SiAnthropic },
+  grok: { label: "Grok", Icon: SiX },
+};
+
+export default function AgentDetailsPanel({ agent }: { agent?: Agent | null }) {
+  const modelConfig = agent?.aiModel ? MODEL_LABELS[agent.aiModel] : MODEL_LABELS.openai;
+  const ModelIcon = modelConfig?.Icon || SiOpenai;
   return (
     <aside className="w-80 bg-[#0f0f17] border-l border-white/5 h-screen overflow-y-auto shrink-0 flex flex-col gap-6 px-5 py-6">
       <div>
@@ -15,10 +25,10 @@ export default function AgentDetailsPanel() {
             <Bot className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <div className="text-white font-medium text-sm">Support Hero</div>
+            <div className="text-white font-medium text-sm">{agent?.name || "AI Agent"}</div>
             <div className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1.5 text-[10px] font-medium w-max mt-1">
               <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-              Active
+              {agent?.status === "ready" ? "Ready" : "Active"}
             </div>
           </div>
         </div>
@@ -43,24 +53,24 @@ export default function AgentDetailsPanel() {
         <div className="flex flex-col">
           <div className="flex justify-between items-start gap-2 py-2.5 border-b border-white/[0.04]">
             <span className="text-xs text-muted-foreground">Name</span>
-            <span className="text-xs text-white text-right font-medium max-w-[60%] truncate">Support Hero</span>
+            <span className="text-xs text-white text-right font-medium max-w-[60%] truncate">{agent?.name || "AI Agent"}</span>
           </div>
           <div className="flex justify-between items-start gap-2 py-2.5 border-b border-white/[0.04]">
             <span className="text-xs text-muted-foreground">Description</span>
-            <span className="text-xs text-muted-foreground">—</span>
+            <span className="text-xs text-muted-foreground">{agent?.description || "—"}</span>
           </div>
           <div className="flex justify-between items-start gap-2 py-2.5 border-b border-white/[0.04]">
             <span className="text-xs text-muted-foreground">Model</span>
             <div className="flex items-center gap-1.5">
-              <SiOpenai className="w-3 h-3 text-primary" />
-              <span className="text-xs text-white">OpenAI</span>
+              <ModelIcon className="w-3 h-3 text-primary" />
+              <span className="text-xs text-white">{modelConfig?.label || "OpenAI"}</span>
             </div>
           </div>
           <div className="flex justify-between items-start gap-2 py-2.5">
             <span className="text-xs text-muted-foreground">Status</span>
             <div className="flex items-center gap-1.5">
               <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
-              <span className="text-xs text-emerald-400">Active</span>
+              <span className="text-xs text-emerald-400">{agent?.status === "ready" ? "Ready" : "Active"}</span>
             </div>
           </div>
         </div>

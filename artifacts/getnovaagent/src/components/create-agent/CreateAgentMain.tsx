@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { Check, HeadphonesIcon, TrendingUp, UserCheck, Sliders, Sparkles } from "lucide-react";
+import { saveAgent } from "@/lib/agentStore";
 import { SiGoogle, SiOpenai, SiAnthropic, SiX } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 
@@ -103,8 +104,17 @@ export default function CreateAgentMain() {
   };
 
   const handleCreate = () => {
-    // Just navigate back to workspace for UI-only build
-    setLocation("/workspace");
+    const agent = {
+      id: crypto.randomUUID(),
+      name: formData.name,
+      description: formData.description,
+      agentType: formData.agentType,
+      aiModel: formData.aiModel,
+      createdAt: new Date().toISOString(),
+      status: "ready" as const,
+    };
+    saveAgent(agent);
+    setLocation(`/workspace/${agent.id}`);
   };
 
   const selectedAgentType = AGENT_TYPES.find((t) => t.id === formData.agentType);

@@ -1,7 +1,8 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { LayoutDashboard, Bot, Settings } from "lucide-react";
 
 export default function Sidebar() {
+  const [location] = useLocation();
   return (
     <aside className="w-64 bg-[#0f0f17] border-r border-white/5 h-screen flex flex-col shrink-0">
       <div className="p-6 pb-4">
@@ -16,7 +17,7 @@ export default function Sidebar() {
       <nav className="flex-1 px-3 py-2 space-y-1">
         <Link 
           href="/dashboard" 
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary border-l-2 border-primary font-medium transition-colors"
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-colors border-l-2 ${location === "/dashboard" ? "bg-primary/10 text-primary border-primary" : "text-muted-foreground hover:bg-white/5 hover:text-white border-transparent"}`}
           data-testid="link-sidebar-dashboard"
         >
           <LayoutDashboard className="w-5 h-5" />
@@ -24,7 +25,7 @@ export default function Sidebar() {
         </Link>
         <Link 
           href="/agents" 
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:bg-white/5 hover:text-white font-medium transition-colors border-l-2 border-transparent"
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-colors border-l-2 ${location === "/agents" ? "bg-primary/10 text-primary border-primary" : "text-muted-foreground hover:bg-white/5 hover:text-white border-transparent"}`}
           data-testid="link-sidebar-agents"
         >
           <Bot className="w-5 h-5" />
@@ -32,7 +33,7 @@ export default function Sidebar() {
         </Link>
         <Link 
           href="/settings" 
-          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:bg-white/5 hover:text-white font-medium transition-colors border-l-2 border-transparent"
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-colors border-l-2 ${location === "/settings" ? "bg-primary/10 text-primary border-primary" : "text-muted-foreground hover:bg-white/5 hover:text-white border-transparent"}`}
           data-testid="link-sidebar-settings"
         >
           <Settings className="w-5 h-5" />

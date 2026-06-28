@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Bot, RefreshCw, MoreVertical, Paperclip, Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { type Agent } from "@/lib/agentStore";
 
 type Message = {
   id: number;
@@ -9,7 +10,7 @@ type Message = {
   timestamp: string;
 };
 
-export default function ChatMain() {
+export default function ChatMain({ agent }: { agent?: Agent | null }) {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
@@ -68,10 +69,10 @@ export default function ChatMain() {
             <Bot className="w-4 h-4 text-primary" />
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-white font-semibold text-sm">Support Hero</span>
+            <span className="text-white font-semibold text-sm">{agent?.name || "AI Agent"}</span>
             <div className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1.5 text-[11px] font-medium">
               <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-              Active
+              {agent?.status === "ready" ? "Ready" : "Active"}
             </div>
           </div>
         </div>

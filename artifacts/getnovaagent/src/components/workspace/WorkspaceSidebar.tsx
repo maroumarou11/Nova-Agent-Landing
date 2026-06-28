@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { MessageSquare, Bot, Settings } from "lucide-react";
 
-export default function WorkspaceSidebar() {
+export default function WorkspaceSidebar({ agentName = "My Agent" }: { agentName?: string }) {
   return (
     <aside className="w-64 bg-[#0f0f17] border-r border-white/5 flex flex-col shrink-0 h-screen">
       <div className="p-5 pb-3">
@@ -50,7 +50,7 @@ export default function WorkspaceSidebar() {
         </div>
         <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-muted-foreground hover:bg-white/5 hover:text-white font-medium transition-colors cursor-pointer" data-testid="sidebar-link-agent">
           <Bot className="w-4 h-4" />
-          <span className="text-sm">My Agent</span>
+          <span className="text-sm">{agentName}</span>
         </div>
       </div>
 
