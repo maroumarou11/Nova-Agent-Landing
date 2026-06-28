@@ -1,7 +1,9 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 
 export default function Navbar() {
+  const [, setLocation] = useLocation();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/60 backdrop-blur-xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-8">
@@ -22,6 +24,7 @@ export default function Navbar() {
           <Button 
             className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_30px_rgba(99,102,241,0.5)] transition-all"
             data-testid="button-nav-get-started"
+            onClick={() => setLocation("/dashboard")}
           >
             Get Started
           </Button>

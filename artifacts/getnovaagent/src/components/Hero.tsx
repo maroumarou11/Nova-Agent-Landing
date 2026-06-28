@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function Hero() {
+  const [, setLocation] = useLocation();
+
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-16 pb-32">
       {/* Background glowing orb */}
@@ -50,6 +53,7 @@ export default function Hero() {
             size="lg" 
             className="w-full sm:w-auto h-14 px-8 bg-primary text-primary-foreground hover:bg-primary/90 text-base font-semibold shadow-[0_0_30px_rgba(99,102,241,0.4)] hover:shadow-[0_0_45px_rgba(99,102,241,0.6)] transition-all rounded-xl"
             data-testid="button-hero-get-started"
+            onClick={() => setLocation("/dashboard")}
           >
             Get Started <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
