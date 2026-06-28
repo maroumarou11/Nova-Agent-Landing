@@ -8,6 +8,7 @@ import Dashboard from "@/pages/Dashboard";
 import CreateAgent from "@/pages/CreateAgent";
 import AgentWorkspace from "@/pages/AgentWorkspace";
 import MyAgents from "@/pages/MyAgents";
+import Settings from "@/pages/Settings";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/create-agent" component={CreateAgent} />
       <Route path="/workspace" component={AgentWorkspace} />
       <Route path="/workspace/:id" component={AgentWorkspace} />
+      <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
   );
