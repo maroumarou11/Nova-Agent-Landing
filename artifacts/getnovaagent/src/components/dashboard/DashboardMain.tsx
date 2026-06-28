@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Plus, Bot } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function DashboardMain() {
+  const [, setLocation] = useLocation();
+
   return (
     <main className="flex-1 overflow-y-auto bg-background p-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -13,6 +16,7 @@ export default function DashboardMain() {
         <Button 
           className="bg-primary text-primary-foreground hover:bg-primary/90"
           data-testid="button-create-agent"
+          onClick={() => setLocation('/create-agent')}
         >
           <Plus className="w-4 h-4 mr-2" />
           Create New Agent
@@ -35,6 +39,7 @@ export default function DashboardMain() {
           <Button 
             className="bg-primary text-primary-foreground hover:bg-primary/90"
             data-testid="button-create-agent-empty"
+            onClick={() => setLocation('/create-agent')}
           >
             <Plus className="w-4 h-4 mr-2" />
             Create New Agent
